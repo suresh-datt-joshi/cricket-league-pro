@@ -1,0 +1,1507 @@
+/* client/src/App.css */
+
+/*
+* 🎨 Modern & Vibrant Color Palette
+* This palette is designed to be professional yet energetic, using a dark base with contrasting,
+* warm and cool accent colors to draw the eye and improve user experience.
+*
+* Key Colors:
+* - Main Background: A very light, almost white grey for a clean canvas.
+* - Card Background: A slightly darker, warm grey to create depth.
+* - Primary Action Blue: A deep, professional navy blue for primary buttons and text.
+* - Secondary Accent Green: A bright, energetic green for success states and key highlights.
+* - Accent Coral: A warm, inviting color for headers, important announcements, or a call-to-action.
+* - Text Colors: A dark, readable grey for main text and a lighter grey for secondary text.
+*/
+:root {
+  --background-main: #F4F7F9;           /* Light Cool Grey */
+  --background-card: #F9FAFB;           /* Off-White / Light Warm Grey */
+  --primary-blue: #1C3144;              /* Deep Navy Blue */
+  --primary-blue-hover: #162432;        /* Darker Navy */
+  --primary-green: #4CAF50;             /* Vibrant Green */
+  --primary-green-hover: #439C47;       /* Darker Green */
+  --accent-coral: #FF6B6B;              /* Bright Coral */
+  --accent-coral-hover: #E65C5C;        /* Darker Coral */
+  --text-primary: #343A40;              /* Dark Grey */
+  --text-secondary: #6C757D;            /* Muted Grey */
+  --border-color: #DEE2E6;              /* Subtle Border */
+  --error-color: #E55353;               /* Soft Red */
+}
+
+/*
+* 🖋️ Base Styles & Fonts
+*/
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background-main);
+  color: var(--text-primary);
+}
+
+/*
+* 👋 Welcome Page Styles
+* A welcoming, visually dynamic landing page.
+*/
+.welcome-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--background-main), var(--background-card));
+  text-align: center;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.welcome-content {
+  max-width: 600px;
+}
+
+.logo-animation {
+  animation: bounce 2s infinite ease-in-out;
+}
+
+.welcome-container svg circle:first-of-type { stroke: var(--primary-blue); }
+.welcome-container svg path, .welcome-container svg circle:last-of-type { fill: var(--accent-coral); stroke: var(--accent-coral); }
+
+
+.app-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  margin: 1.5rem 0;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+}
+
+.app-description {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+}
+
+.league-on-button {
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #FFFFFF;
+  background-color: var(--primary-green);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+}
+
+.league-on-button:hover {
+  transform: translateY(-3px);
+  background-color: var(--primary-green-hover);
+  box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-20px); }
+  60% { transform: translateY(-10px); }
+}
+
+/*
+* 🏛️ Main App Layout Styles
+*/
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--background-main);
+}
+
+.main-content {
+  flex-grow: 1;
+  padding-bottom: 80px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background-color: var(--background-card);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.05);
+  border-top: 1px solid var(--border-color);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  transition: color 0.2s ease;
+}
+
+.nav-item:hover {
+  color: var(--primary-blue);
+}
+
+.nav-item.active {
+  color: var(--primary-blue);
+  font-weight: bold;
+}
+
+.nav-item svg {
+  margin-bottom: 4px;
+}
+
+/*
+* 📄 General Page Styles
+*/
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  color: var(--text-primary);
+}
+
+.page-header {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  border-bottom: 3px solid var(--accent-coral);
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back-link:hover {
+  color: var(--primary-green);
+}
+
+/*
+* 🃏 Card and Form Styles
+*/
+.card {
+  background-color: var(--background-card);
+  padding: 1.5rem 2rem;
+  border-radius: 16px;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.07);
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  color: var(--primary-blue);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-layout, .player-form, .match-form-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-layout {
+  grid-template-columns: 1fr auto;
+}
+.player-form, .match-form-grid {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+input, select {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background-color: var(--background-main);
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+.action-button {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #FFFFFF;
+  background-color: var(--primary-blue);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.action-button:hover {
+  background-color: var(--primary-blue-hover);
+}
+
+.player-form button, .match-form-grid button {
+  grid-column: 1 / -1;
+}
+
+/*
+* 🏏 Teams Page
+*/
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.team-card {
+  background-color: var(--background-card);
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  transition: all 0.2s ease;
+  border: 1px solid var(--border-color);
+}
+
+.team-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary-green);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.07);
+}
+
+.team-card h3 {
+  margin-top: 0;
+  color: var(--text-primary);
+}
+
+.team-card p {
+  color: var(--text-secondary);
+}
+
+.team-card-link {
+  text-decoration: none;
+}
+
+/*
+* 👤 Team Details Page
+*/
+.player-list-item {
+  background-color: var(--background-card);
+  padding: 1rem;
+  border-radius: 10px;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+  border: 1px solid var(--border-color);
+  transition: background-color 0.2s ease;
+}
+
+.player-list-item:hover {
+  background-color: var(--background-main);
+}
+
+/*
+* 📅 Upcoming Matches Page
+*/
+.upcoming-match-card {
+  background-color: var(--background-card);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  transition: border-color 0.2s ease;
+}
+
+.upcoming-match-card:hover {
+  border-color: var(--primary-blue);
+}
+
+.match-info h4 {
+  margin: 0 0 0.5rem 0;
+  color: var(--text-primary);
+  font-size: 1.2rem;
+}
+
+.match-info p, .match-info span {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.countdown {
+  text-align: right;
+}
+
+.countdown p {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--accent-coral);
+}
+
+.error-message {
+  color: var(--error-color);
+  text-align: center;
+  padding: 1rem;
+  background-color: rgba(229, 83, 83, 0.1);
+  border: 1px solid var(--error-color);
+  border-radius: 10px;
+}
+
+.match-actions {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.start-match-button {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #FFFFFF;
+  background-color: var(--primary-green);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.start-match-button:hover {
+  background-color: var(--primary-green-hover);
+}
+
+/*
+* 🔴 Live Matches Page Styles
+*/
+.live-match-card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.live-match-card {
+  background-color: var(--background-card);
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.live-match-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-coral);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.live-match-header {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary-blue);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  display: flex;
+  justify-content: space-between; /* This will push the items to opposite ends */
+  align-items: center;
+}
+
+.live-match-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.match-overs {
+  font-size: 0.9rem;
+  font-weight: 500;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0.25rem 0.6rem;
+  border-radius: 5px;
+}
+
+.live-match-header span {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.live-match-header h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.live-match-body {
+  padding: 1.5rem;
+}
+
+.team-score {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.team-score:last-child {
+  margin-bottom: 0;
+}
+
+.team-name {
+  font-weight: 500;
+}
+
+.score {
+  font-weight: bold;
+  font-size: 1.3rem;
+  color: var(--primary-green);
+}
+
+.live-match-footer {
+  background-color: var(--background-main);
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* client/src/App.css */
+
+/* Add these styles to the end of the file */
+
+/* --- Enhanced Leaderboard Page Styles --- */
+.leaderboard-tabs {
+  display: flex;
+  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 2rem;
+}
+.leaderboard-tabs button {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  position: relative;
+  transition: color 0.2s ease-in-out;
+}
+.leaderboard-tabs button:hover {
+  color: var(--primary-blue);
+}
+.leaderboard-tabs button.active {
+  color: var(--primary-green);
+}
+.leaderboard-tabs button.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary-green);
+}
+
+.table-container {
+  overflow-x: auto; /* Enable horizontal scroll on small screens */
+}
+
+.leaderboard-table-detailed {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap; /* Prevent table cells from wrapping */
+}
+.leaderboard-table-detailed th, .leaderboard-table-detailed td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.95rem;
+  vertical-align: middle;
+}
+.leaderboard-table-detailed thead th {
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+.leaderboard-table-detailed tbody tr:hover {
+  background-color: var(--background-main);
+}
+.leaderboard-table-detailed td:first-child {
+  font-weight: 500;
+  white-space: normal;
+}
+.leaderboard-table-detailed strong {
+  color: var(--primary-blue);
+  margin-right: 0.5rem;
+}
+
+/* Boundaries Section */
+.boundaries-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+.boundary-leaderboard h3 {
+  color: var(--primary-blue);
+  border-bottom: 2px solid var(--primary-green);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+.boundary-leaderboard ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.boundary-leaderboard li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8rem 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.boundary-leaderboard li:last-child {
+  border-bottom: none;
+}
+.boundary-leaderboard li span:last-child {
+  font-weight: bold;
+}
+
+/*
+* 📈 Live Scoring Page Styles
+*/
+.scoring-page-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .scoring-page-layout {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.live-score-display {
+  text-align: center;
+}
+
+.live-score-header {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.live-score-header h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.live-score-header p {
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary);
+}
+
+.live-score-numbers h1 {
+  font-size: 5rem;
+  margin: 1rem 0 0.5rem;
+  font-weight: 700;
+  color: var(--accent-coral);
+}
+
+.live-score-numbers h1 span {
+  font-size: 3rem;
+  color: var(--text-secondary);
+}
+
+.live-score-numbers p {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.player-stats-live {
+  font-size: 1.1rem;
+}
+
+.batsman-live p, .bowler-live p {
+  margin: 0.5rem 0;
+}
+.batsman-live strong, .bowler-live strong {
+  color: var(--primary-blue);
+}
+.bowler-live {
+  border-top: 1px solid var(--border-color);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.scoring-controls .run-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.scoring-controls .extra-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.scoring-controls button {
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--background-card);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.scoring-controls button:hover {
+  border-color: var(--primary-green);
+  color: var(--primary-green);
+}
+
+.scoring-controls .wicket-btn {
+  background-color: var(--accent-coral);
+  border-color: var(--accent-coral);
+  color: #FFFFFF;
+}
+.scoring-controls .wicket-btn:hover {
+  background-color: var(--accent-coral-hover);
+  border-color: var(--accent-coral-hover);
+  color: #FFFFFF;
+}
+
+.player-role {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.live-match-card-wrapper {
+  background-color: var(--background-card);
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  position: relative;
+}
+
+.set-toss-button {
+  background: none;
+  border: 1px solid var(--primary-green);
+  color: var(--primary-green);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.set-toss-button:hover {
+  background-color: var(--primary-green);
+  color: #FFFFFF;
+}
+
+/*
+* 💎 Modal Styles
+*/
+.modal-backdrop {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex; justify-content: center; align-items: center; z-index: 1000;
+}
+.modal-content {
+  background-color: var(--background-card);
+  padding: 2rem; border-radius: 16px; width: 90%; max-width: 400px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+.toss-form label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+.toss-form select { width: 100%; margin-bottom: 1rem; }
+.decision-buttons { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+.decision-buttons button { flex-grow: 1; padding: 0.8rem; background-color: var(--background-main); border: 1px solid var(--border-color); }
+.decision-buttons button.active { background-color: var(--primary-green); color: #fff; border-color: var(--primary-green); }
+.modal-actions { display: flex; justify-content: flex-end; gap: 1rem; }
+.modal-actions .cancel-btn { background-color: var(--background-main); color: var(--text-primary); border: 1px solid var(--border-color); }
+
+.modal-actions .cancel-btn:hover {
+  background-color: #eef1f4;
+}
+
+.modal-actions .action-button {
+  border: none;
+  background-color: var(--primary-blue);
+}
+.modal-actions .action-button:hover {
+  background-color: var(--primary-blue-hover);
+}
+
+/* Add to end of client/src/App.css */
+
+.toss-info {
+  background-color:#C5D86D;
+  color: var(--text-primary);
+  padding: 0.8rem;
+  margin: 0 !important; /* Override default margins */
+  text-align: center;
+  font-weight: 500;
+  font-size: 1.2rem;
+  animation: fadeIn 0.5s ease-in-out;
+  border-radius: 8px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Add to end of client/src/App.css */
+.free-hit-indicator {
+  background-color: var(--accent-yellow);
+  color: var(--text-primary);
+  font-weight: bold;
+  text-align: center;
+  padding: 0.5rem;
+  margin-top: 1rem;
+  border-radius: 8px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.player-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0; /* Soft separator line */
+}
+
+.player-stat-row button {
+  padding: 5px 14px;
+  background-color: #007bff; /* A standard blue for actions */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  margin-left: 10px; /* Space between player info and button */
+  flex-shrink: 0; /* Prevents the button from shrinking */
+  transition: background-color 0.2s ease;
+}
+
+.player-stat-row:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.player-stat-row p {
+  margin: 0;
+  flex-grow: 1;
+}
+
+.player-stat-row button:hover {
+  background-color: var(--primary-green);
+  color: #FFFFFF;
+}
+
+
+/* Add to end of client/src/App.css */
+
+/* --- Enhanced Modal Styles --- */
+.modal-content {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.player-options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.player-option-button {
+  width: 100%;
+  padding: 0.8rem;
+  background-color: var(--background-main);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.player-option-button:hover {
+  background-color: var(--primary-green);
+  color: #FFFFFF;
+  border-color: var(--primary-green);
+}
+
+.close-modal-button {
+  width: 100%;
+  padding: 0.8rem;
+  background-color: var(--text-secondary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Add to end of client/src/App.css */
+
+/* --- New Scoring Controls Header Styles --- */
+.card-header-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-header-controls h2 {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.settings-button {
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.settings-button:hover {
+  border-color: var(--primary-green);
+  color: var(--primary-green);
+}
+
+
+/* --- New Settings Modal Styles --- */
+.settings-form {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.settings-form:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+
+.settings-form label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+.settings-form input {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  box-sizing: border-box;
+}
+
+.setting-info {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+.undo-button-modal {
+    padding: 10px 15px;
+    background-color: #ffc107; /* A warning yellow color */
+    color: #212529;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: background-color 0.2s ease;
+}
+
+.undo-button-modal:not(:disabled):hover {
+    background-color: #e0a800;
+}
+
+.undo-button-modal:disabled {
+    background-color: #e0e0e0;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Add to end of client/src/App.css */
+
+.scorecard-tabs-container {
+  background-color: var(--background-card);
+}
+
+.scorecard-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.scorecard-tabs button {
+  flex-grow: 1;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.scorecard-tabs button.active {
+  color: var(--primary-green);
+  border-bottom-color: var(--primary-green);
+}
+
+.scorecard-content {
+  padding: 1.5rem;
+}
+
+.no-inning-data {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 2rem 0;
+}
+
+.scorecard-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.scorecard-table th, .scorecard-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.scorecard-table th {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.scorecard-table td:first-child {
+  font-weight: 500;
+}
+
+.bowling-table {
+    margin-bottom: 0;
+}
+
+/* Add to end of client/src/App.css */
+
+/* --- Innings Over Overlay Styles --- */
+.innings-over-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  backdrop-filter: blur(5px);
+}
+
+.innings-over-content {
+  text-align: center;
+  color: #FFFFFF;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.innings-over-content h2 {
+  font-size: 4rem;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* client/src/App.css */
+
+/* Append these styles to the end of your existing file */
+
+/* --- Match Highlights Page --- */
+.highlight-card {
+  background-color: var(--background-card);
+  border-radius: 16px;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.highlight-header {
+  padding: 1rem 1.5rem;
+  background-color: var(--background-main);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.highlight-header h4 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--primary-blue);
+}
+
+.highlight-header span {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.highlight-body {
+  padding: 1.5rem;
+}
+
+.highlight-footer {
+  padding: 1rem 1.5rem;
+  background-color: var(--primary-green);
+  color: #FFFFFF;
+  text-align: center;
+  font-weight: bold;
+}
+
+.highlight-footer p {
+  margin: 0;
+}
+
+/* --- Match Awards Component --- */
+.awards-container {
+  padding: 1.5rem;
+  background-color: var(--background-main);
+}
+
+.awards-container h3 {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: var(--primary-blue);
+  font-size: 1.3rem;
+}
+
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.award-card {
+  display: flex;
+  align-items: center;
+  background-color: var(--background-card);
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.award-icon {
+  margin-right: 1rem;
+  color: var(--accent-coral);
+}
+
+.award-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.award-title {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.award-player {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* client/src/App.css */
+
+/* --- This existing style is automatically applied to the new Wicket Type modal --- */
+.player-options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+/* --- This existing style is automatically applied to the new wicket buttons --- */
+.player-option-button {
+  width: 100%;
+  padding: 0.8rem;
+  background-color: var(--background-main);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.player-option-button:hover {
+  background-color: var(--primary-green);
+  color: #FFFFFF;
+  border-color: var(--primary-green);
+}
+
+/* client/src/App.css */
+
+/* Add these styles to the end of the file */
+
+.fow-section {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.fow-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid var(--background-main);
+  font-size: 0.95rem;
+}
+
+.fow-item:last-child {
+  border-bottom: none;
+}
+
+.fow-item span:last-child {
+  font-weight: bold;
+  color: var(--text-secondary);
+}
+
+/* client/src/App.css */
+
+/* Add these styles to the end of the file */
+
+.highlight-card {
+  /* ... existing styles ... */
+  cursor: pointer;
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+.highlight-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.match-details-collapsible {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease-in-out;
+}
+
+.match-details-collapsible.expanded {
+  max-height: 2000px; /* A large value to ensure all content is visible */
+}
+
+/* client/src/App.css */
+
+/* Add these styles to the end of the file */
+
+.suspend-button-modal {
+    padding: 10px 15px;
+    background-color: #dc3545; /* Red to match terminate */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: background-color 0.2s ease;
+}
+
+.suspend-button-modal:hover {
+    background-color: #c82333;
+}
+
+/* client/src/App.css */
+
+/* === Enhanced Team Details Page - Management Styles === */
+
+/* Player Roster Item */
+.player-list-item-management {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--background-main); /* Slightly different bg for contrast */
+  padding: 0.8rem 1.2rem;
+  border-radius: 10px;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease-in-out;
+}
+
+.player-list-item-management:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border-color: var(--primary-green);
+}
+
+.player-list-item-management > div {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* Adds space between name and role tags */
+}
+
+/* Captain/Vice-Captain Role Tags */
+.role-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 12px;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.role-tag.captain {
+  background-color: var(--primary-green);
+  box-shadow: 0 2px 5px rgba(76, 175, 80, 0.3);
+}
+.role-tag.vice-captain {
+  background-color: var(--primary-blue);
+  box-shadow: 0 2px 5px rgba(28, 49, 68, 0.3);
+}
+
+/* Remove Player Button */
+.remove-player-btn {
+  background: transparent;
+  border: 1px solid var(--accent-coral);
+  color: var(--accent-coral);
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.remove-player-btn:hover {
+  background-color: var(--accent-coral);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+/* --- Roles Management Form --- */
+.roles-form {
+  display: grid;
+  /* Responsive grid: 2 columns on large screens, 1 on small */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  align-items: flex-end;
+}
+.roles-form .form-group {
+  display: flex;
+  flex-direction: column;
+}
+.roles-form label {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.roles-form button {
+  grid-column: 1 / -1; /* Button always takes full width */
+  margin-top: 1rem;
+}
+
+
+/* --- Danger Zone Section --- */
+.danger-zone {
+  border-color: rgba(229, 83, 83, 0.5);
+  background-color: rgba(229, 83, 83, 0.05);
+}
+.danger-zone h2 {
+  color: var(--error-color);
+  border-bottom-color: rgba(229, 83, 83, 0.2);
+}
+.danger-zone-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem; /* Add gap for spacing */
+  flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+}
+.danger-zone p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  flex-grow: 1; /* Allow text to take available space */
+}
+
+/* Delete Team Button */
+.delete-team-btn {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #FFFFFF;
+  background-color: var(--error-color);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(229, 83, 83, 0.2);
+}
+
+.delete-team-btn:hover {
+  background-color: #d9534f;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(229, 83, 83, 0.3);
+}
+
+/* Add to end of client/src/App.css */
+
+.boundary-stats {
+  font-size: 0.9em; /* Slightly smaller than the parent text */
+  color: var(--text-secondary);
+  margin-left: 0.75rem; /* Space it out from the main score */
+  font-weight: 400; /* Normal font weight */
+}
+
+/* Add these styles to the end of your App.css file */
+
+.password-modal-content {
+  text-align: center;
+}
+
+.password-form p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.password-input {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+}
+
+.password-submit-btn {
+  width: 100%;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #FFFFFF;
+  background-color: var(--primary-green);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.password-submit-btn:hover {
+  background-color: var(--primary-green-hover);
+}
+
+/* This is the style for the '×' terminate button */
+.terminate-button {
+  position: absolute;
+  top: 12px;
+  right: 100px;
+  z-index: 10;
+  background-color: #e74c3c; /* A clear, dangerous red */
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 25px; /* Helps vertically center the '×' */
+  text-align: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s ease-in-out, transform 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.terminate-button:hover {
+  background-color: #c0392b; /* A darker red on hover */
+  transform: scale(1.1);
+}
